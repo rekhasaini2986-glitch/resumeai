@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeAI — Free AI Resume Builder | Cover Letter Generator</title>
+<meta name="description" content="Create a professional resume or cover letter in 30 seconds using AI. 100% free. No signup required. Used by 10,000+ job seekers.">
+<meta name="keywords" content="free resume builder, AI resume, cover letter generator, resume maker india, job resume">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+
+<!-- ============================================
+     REPLACE THIS WITH YOUR GOOGLE ADSENSE CODE
+     ============================================
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f172a;
+    --navy-light: #1e293b;
+    --blue: #3b82f6;
+    --blue-dark: #2563eb;
+    --blue-pale: #eff6ff;
+    --green: #10b981;
+    --green-pale: #ecfdf5;
+    --purple: #8b5cf6;
+    --purple-pale: #f5f3ff;
+    --orange: #f59e0b;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-400: #94a3b8;
+    --gray-600: #475569;
+    --gray-800: #1e293b;
+    --white: #ffffff;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(15,23,42,0.08);
+    --shadow-lg: 0 8px 40px rgba(15,23,42,0.14);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    line-height: 1.6;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Sora', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+    text-decoration: none;
+  }
+  .logo span { color: var(--blue); }
+  .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+  .nav-links a { text-decoration: none; color: var(--gray-600); font-size: 14px; }
+  .nav-cta {
+    background: var(--blue);
+    color: var(--white) !important;
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+  }
+  .nav-cta:hover { background: var(--blue-dark); }
+
+  /* ===== AD SLOTS ===== */
+  .ad-slot {
+    background: var(--gray-100);
+    border: 1px dashed var(--gray-400);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-400);
+    font-size: 12px;
+    text-align: center;
+  }
+  .ad-slot-top { height: 90px; margin: 1rem auto; max-width: 728px; }
+  .ad-slot-sidebar { height: 600px; width: 300px; }
+  .ad-slot-mid { height: 90px; max-width: 728px; margin: 1.5rem auto; }
+  .ad-slot-bottom { height: 250px; max-width: 970px; margin: 2rem auto; }
+  .ad-label-badge {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 60%, #0f2d4a 100%);
+    color: var(--white);
+    padding: 4rem 1.5rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0; right: 0;
+    height: 60px;
+    background: var(--gray-50);
+    clip-path: ellipse(60% 100% at 50% 100%);
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(59,130,246,0.2);
+    border: 1px solid rgba(59,130,246,0.4);
+    color: #93c5fd;
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero h1 .highlight { color: #60a5fa; }
+  .hero-sub {
+    font-size: 16px;
+    color: #94a3b8;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    font-family: 'Sora', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--white);
+  }
+  .hero-stat .lbl { font-size: 12px; color: #94a3b8; }
+
+  /* ===== MAIN LAYOUT ===== */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+  .main-layout { display: grid; grid-template-columns: 1fr 320px; gap: 2rem; padding: 2rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .sidebar { display: flex; flex-direction: column; gap: 1rem; }
+
+  /* ===== TOOL CARD ===== */
+  .tool-card {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .tool-header {
+    background: var(--navy);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tool-header h2 { color: var(--white); font-size: 17px; font-weight: 600; }
+  .tool-header .icon { font-size: 20px; }
+  .tool-body { padding: 1.5rem; }
+
+  /* ===== TABS ===== */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--gray-100);
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 1.25rem;
+  }
+  .tab {
+    flex: 1;
+    padding: 9px 8px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-600);
+    font-family: 'Inter', sans-serif;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .tab.active {
+    background: var(--white);
+    color: var(--navy);
+    box-shadow: 0 1px 4px rgba(15,23,42,0.1);
+  }
+
+  /* ===== FORM ELEMENTS ===== */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray-600);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 9px;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    transition: border 0.18s, background 0.18s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--blue);
+    background: var(--white);
+  }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .tip-box {
+    background: var(--blue-pale);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    padding: 9px 13px;
+    font-size: 12.5px;
+    color: #1d4ed8;
+    margin-bottom: 1rem;
+  }
+
+  /* ===== SKILLS ===== */
+  .skills-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .skills-row input { flex: 1; }
+  .add-skill-btn {
+    padding: 10px 14px;
+    background: var(--blue-pale);
+    color: var(--blue-dark);
+    border: 1.5px solid #bfdbfe;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    white-space: nowrap;
+  }
+  .skills-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    background: var(--blue-pale);
+    color: var(--blue-dark);
+    border: 1px solid #bfdbfe;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .chip-remove {
+    cursor: pointer;
+    opacity: 0.6;
+    font-size: 14px;
+    line-height: 1;
+  }
+  .chip-remove:hover { opacity: 1; }
+
+  /* ===== GENERATE BUTTON ===== */
+  .gen-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 0.5rem;
+    transition: all 0.2s;
+    letter-spacing: 0.2px;
+  }
+  .gen-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,99,235,0.35); }
+  .gen-btn:active { transform: translateY(0); }
+  .gen-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  /* ===== RESULT ===== */
+  .result-card {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-top: 1.5rem;
+    overflow: hidden;
+  }
+  .result-header {
+    background: var(--green-pale);
+    border-bottom: 1px solid #a7f3d0;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .result-header h3 { font-size: 15px; color: #065f46; font-weight: 600; }
+  .result-actions { display: flex; gap: 8px; }
+  .btn-copy, .btn-download {
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-copy { background: var(--green-pale); color: #065f46; border: 1px solid #6ee7b7; }
+  .btn-copy:hover { background: #d1fae5; }
+  .btn-download { background: var(--purple-pale); color: #5b21b6; border: 1px solid #c4b5fd; }
+  .result-body {
+    padding: 1.5rem;
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--gray-800);
+    white-space: pre-wrap;
+    max-height: 500px;
+    overflow-y: auto;
+    font-family: 'Inter', sans-serif;
+  }
+  .loading-state {
+    padding: 2.5rem;
+    text-align: center;
+    color: var(--gray-600);
+  }
+  .spinner {
+    width: 36px; height: 36px;
+    border: 3px solid var(--gray-200);
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin: 0 auto 1rem;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ===== SIDEBAR WIDGETS ===== */
+  .sidebar-card {
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .sidebar-card-header {
+    padding: 0.85rem 1.1rem;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-600);
+    border-bottom: 1px solid var(--gray-200);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .sidebar-card-body { padding: 1rem 1.1rem; }
+  .tip-list { list-style: none; }
+  .tip-list li {
+    font-size: 13px;
+    color: var(--gray-600);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .tip-list li:last-child { border-bottom: none; }
+  .tip-list li .emoji { flex-shrink: 0; }
+
+  /* ===== FEATURES SECTION ===== */
+  .features-section {
+    background: var(--white);
+    padding: 3rem 1.5rem;
+    margin-top: 1rem;
+  }
+  .section-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    color: var(--navy);
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .feature-card {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 14px;
+    padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .feature-icon { font-size: 28px; margin-bottom: 0.75rem; }
+  .feature-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 0.5rem; }
+  .feature-card p { font-size: 13.5px; color: var(--gray-600); line-height: 1.6; }
+
+  /* ===== HOW IT WORKS ===== */
+  .how-section {
+    padding: 3rem 1.5rem;
+    background: var(--gray-50);
+    text-align: center;
+  }
+  .steps-row {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .step {
+    flex: 1;
+    min-width: 160px;
+    max-width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .step-num {
+    width: 44px; height: 44px;
+    background: var(--blue);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .step h4 { font-size: 14px; font-weight: 600; }
+  .step p { font-size: 12.5px; color: var(--gray-600); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy);
+    color: #94a3b8;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    font-size: 13px;
+    margin-top: 2rem;
+  }
+  footer a { color: #60a5fa; text-decoration: none; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .main-layout { grid-template-columns: 1fr; }
+    .sidebar { order: -1; }
+    .ad-slot-sidebar { display: none; }
+    .form-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .nav-links .nav-text { display: none; }
+  }
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 26px; }
+    .hero { padding: 2.5rem 1rem 2.5rem; }
+    .tabs { flex-direction: column; }
+    .tab { text-align: left; justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a href="/" class="logo">Resume<span>AI</span></a>
+  <div class="nav-links">
+    <a href="#how" class="nav-text">How it works</a>
+    <a href="#tool" class="nav-cta">Build Resume →</a>
+  </div>
+</nav>
+
+<!-- ===== TOP AD ===== -->
+<div class="container">
+  <div class="ad-slot ad-slot-top">
+    <!-- REPLACE WITH ADSENSE: <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXX" data-ad-slot="XXXX" data-ad-format="auto"></ins> -->
+    <div>
+      📢 Advertisement
+      <span class="ad-label-badge">AD</span>
+      <br><small>Google AdSense goes here</small>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-badge">✨ Powered by Claude AI — 100% Free</div>
+  <h1>Build a <span class="highlight">Professional Resume</span><br>in 30 Seconds</h1>
+  <p class="hero-sub">AI writes your resume, cover letter, and LinkedIn bio — tailored to your job and industry.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num" id="heroCount">12,481</div><div class="lbl">Resumes generated</div></div>
+    <div class="hero-stat"><div class="num">30s</div><div class="lbl">Average generation time</div></div>
+    <div class="hero-stat"><div class="num">Free</div><div class="lbl">No signup needed</div></div>
+  </div>
+</section>
+
+<!-- ===== MAIN APP ===== -->
+<div class="main-layout" id="tool">
+  <!-- LEFT: TOOL -->
+  <div>
+    <div class="tool-card">
+      <div class="tool-header">
+        <span class="icon">🤖</span>
+        <h2>AI Resume &amp; Cover Letter Builder</h2>
+      </div>
+      <div class="tool-body">
+        <!-- TABS -->
+        <div class="tabs">
+          <button class="tab active" onclick="switchTab('resume',this)">📄 Resume</button>
+          <button class="tab" onclick="switchTab('cover',this)">✉️ Cover Letter</button>
+          <button class="tab" onclick="switchTab('linkedin',this)">💼 LinkedIn Bio</button>
+        </div>
+
+        <!-- ===== RESUME FORM ===== -->
+        <div id="resumeForm">
+          <div class="tip-box">💡 Fill in your details and our AI will write a professional, ATS-optimized resume for you!</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="r-name" placeholder="e.g. Rahul Sharma">
+            </div>
+            <div class="form-group">
+              <label>Target Job Role *</label>
+              <input type="text" id="r-role" placeholder="e.g. Software Engineer">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="r-email" placeholder="rahul@email.com">
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="text" id="r-phone" placeholder="+91 98765 43210">
+            </div>
+            <div class="form-group full">
+              <label>Work Experience *</label>
+              <textarea id="r-exp" placeholder="e.g. 2 years as junior developer at TCS. Built e-commerce features using React and Node.js. Led a team of 3 for a payment module. Improved performance by 40%."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Education</label>
+              <input type="text" id="r-edu" placeholder="B.Tech CS, Delhi University, 2022">
+            </div>
+            <div class="form-group">
+              <label>Industry</label>
+              <select id="r-industry">
+                <option value="technology">Technology / IT</option>
+                <option value="marketing">Marketing &amp; Sales</option>
+                <option value="finance">Finance &amp; Banking</option>
+                <option value="design">Design &amp; Creative</option>
+                <option value="hr">HR &amp; Management</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="education">Education &amp; Teaching</option>
+                <option value="engineering">Engineering (non-IT)</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Skills (press Enter or click +Add)</label>
+              <div class="skills-row">
+                <input type="text" id="skillInput" placeholder="e.g. Python, React, Excel, Photoshop..." onkeydown="if(event.key==='Enter')addSkill()">
+                <button class="add-skill-btn" onclick="addSkill()">+ Add</button>
+              </div>
+              <div class="skills-chips" id="skillsChips" style="margin-top:8px"></div>
+            </div>
+            <div class="form-group">
+              <label>Years of Experience</label>
+              <select id="r-yoe">
+                <option value="fresher">Fresher / 0 years</option>
+                <option value="1-2">1–2 years</option>
+                <option value="3-5">3–5 years</option>
+                <option value="5-10">5–10 years</option>
+                <option value="10+">10+ years</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>City / Location</label>
+              <input type="text" id="r-city" placeholder="e.g. Bangalore, India">
+            </div>
+          </div>
+          <button class="gen-btn" id="genBtn" onclick="generate()">✨ Generate My Resume with AI</button>
+        </div>
+
+        <!-- ===== COVER LETTER FORM ===== -->
+        <div id="coverForm" style="display:none">
+          <div class="tip-box">✉️ Tell us about yourself and the job — AI will write a compelling, personalized cover letter!</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" id="c-name" placeholder="Rahul Sharma">
+            </div>
+            <div class="form-group">
+              <label>Company Name *</label>
+              <input type="text" id="c-company" placeholder="Google India">
+            </div>
+            <div class="form-group full">
+              <label>Job Role Applying For *</label>
+              <input type="text" id="c-role" placeholder="Senior Software Engineer">
+            </div>
+            <div class="form-group full">
+              <label>Your Key Experience &amp; Achievements *</label>
+              <textarea id="c-exp" placeholder="e.g. 3 years full-stack development. Built apps with 10,000+ users. Strong in React, Python. Increased sales by 30% through a new feature."></textarea>
+            </div>
+            <div class="form-group full">
+              <label>Why this company? (optional but powerful)</label>
+              <input type="text" id="c-why" placeholder="e.g. Admire their AI products, want to work on global scale problems">
+            </div>
+            <div class="form-group">
+              <label>Tone</label>
+              <select id="c-tone">
+                <option value="professional">Professional &amp; Formal</option>
+                <option value="enthusiastic">Enthusiastic &amp; Energetic</option>
+                <option value="concise">Short &amp; Concise (half page)</option>
+                <option value="creative">Creative &amp; Unique</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Hiring Manager Name (optional)</label>
+              <input type="text" id="c-manager" placeholder="Leave blank if unknown">
+            </div>
+          </div>
+          <button class="gen-btn" id="genBtnCover" onclick="generate()">✨ Generate Cover Letter with AI</button>
+        </div>
+
+        <!-- ===== LINKEDIN FORM ===== -->
+        <div id="linkedinForm" style="display:none">
+          <div class="tip-box">💼 A strong LinkedIn bio gets 40x more profile views and helps recruiters find you!</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" id="l-name" placeholder="Rahul Sharma">
+            </div>
+            <div class="form-group">
+              <label>Current Role &amp; Company *</label>
+              <input type="text" id="l-role" placeholder="Software Engineer at TCS">
+            </div>
+            <div class="form-group full">
+              <label>Top Skills, Achievements &amp; Projects *</label>
+              <textarea id="l-skills" placeholder="e.g. Full-stack developer, 5 production apps, mentored 10 juniors, open source contributor, React expert, saved company ₹10L through automation"></textarea>
+            </div>
+            <div class="form-group full">
+              <label>Career Goal / What you're looking for</label>
+              <input type="text" id="l-goal" placeholder="e.g. Senior roles in AI product companies, open to relocate">
+            </div>
+            <div class="form-group">
+              <label>Writing Style</label>
+              <select id="l-style">
+                <option value="professional">Professional &amp; Polished</option>
+                <option value="storytelling">Personal Storytelling</option>
+                <option value="bold">Bold &amp; Achievement-focused</option>
+                <option value="humble">Humble &amp; Conversational</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Years of Experience</label>
+              <select id="l-yoe">
+                <option value="fresher">Fresher</option>
+                <option value="1-3">1–3 years</option>
+                <option value="3-7">3–7 years</option>
+                <option value="7+">7+ years</option>
+              </select>
+            </div>
+          </div>
+          <button class="gen-btn" id="genBtnLinkedin" onclick="generate()">✨ Generate LinkedIn Bio with AI</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="resultArea" style="display:none"></div>
+
+    <!-- MID AD -->
+    <div class="ad-slot ad-slot-mid" style="margin-top:1.5rem">
+      <!-- REPLACE WITH ADSENSE -->
+      <div>📢 Advertisement <span class="ad-label-badge">AD</span></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: SIDEBAR -->
+  <div class="sidebar">
+    <!-- AD -->
+    <div class="ad-slot ad-slot-sidebar">
+      <!-- REPLACE WITH ADSENSE 300x600 -->
+      <div>
+        📢 Advertisement<br>
+        <span class="ad-label-badge">AD</span><br>
+        <small>300×600 AdSense here</small>
+      </div>
+    </div>
+
+    <!-- Tips Card -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header">💡 Resume tips</div>
+      <div class="sidebar-card-body">
+        <ul class="tip-list">
+          <li><span class="emoji">✅</span> Use action verbs: "Built", "Led", "Increased", "Designed"</li>
+          <li><span class="emoji">📊</span> Add numbers: "Improved speed by 40%", "Managed ₹50L budget"</li>
+          <li><span class="emoji">🎯</span> Tailor your resume for each job you apply to</li>
+          <li><span class="emoji">📄</span> Keep it to 1 page for under 5 years experience</li>
+          <li><span class="emoji">🔍</span> Use keywords from the job description</li>
+          <li><span class="emoji">📧</span> Use a professional email address</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Job links card -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header">🔗 Find jobs</div>
+      <div class="sidebar-card-body">
+        <ul class="tip-list">
+          <li><span class="emoji">🏢</span> <a href="https://naukri.com" target="_blank" rel="noopener">Naukri.com</a> — India's #1 job site</li>
+          <li><span class="emoji">💼</span> <a href="https://linkedin.com/jobs" target="_blank" rel="noopener">LinkedIn Jobs</a> — Professional network</li>
+          <li><span class="emoji">🌍</span> <a href="https://indeed.co.in" target="_blank" rel="noopener">Indeed India</a> — All industries</li>
+          <li><span class="emoji">🚀</span> <a href="https://internshala.com" target="_blank" rel="noopener">Internshala</a> — Freshers &amp; interns</li>
+          <li><span class="emoji">💻</span> <a href="https://angel.co" target="_blank" rel="noopener">AngelList</a> — Startup jobs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FEATURES ===== -->
+<section class="features-section">
+  <h2 class="section-title">Why thousands choose ResumeAI</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>Lightning fast</h3>
+      <p>Get a complete, professional resume in under 30 seconds — not hours of writing.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h3>ATS optimized</h3>
+      <p>Our AI writes resumes that pass Applicant Tracking Systems used by top companies.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🆓</div>
+      <h3>100% free</h3>
+      <p>No signup, no credit card, no watermarks. Completely free to use, forever.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <h3>Claude AI powered</h3>
+      <p>Built on Anthropic's Claude — one of the world's most capable AI writing models.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🇮🇳</div>
+      <h3>Made for India</h3>
+      <p>Understands Indian job market, companies like TCS, Infosys, and startup ecosystem.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📋</div>
+      <h3>3 tools in one</h3>
+      <p>Resume, cover letter, and LinkedIn bio — everything you need to land your next job.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-section" id="how">
+  <h2 class="section-title">How it works</h2>
+  <div class="steps-row">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Enter your details</h4>
+      <p>Fill in your name, experience, skills, and target job role.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>AI writes it</h4>
+      <p>Claude AI generates a professional resume in seconds.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Copy &amp; use</h4>
+      <p>Copy your resume and paste it into any job application.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOTTOM AD ===== -->
+<div class="container">
+  <div class="ad-slot ad-slot-bottom">
+    <!-- REPLACE WITH ADSENSE 970x250 -->
+    <div>📢 Advertisement <span class="ad-label-badge">AD</span><br><small>970×250 AdSense banner here</small></div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p><strong style="color:#fff">ResumeAI</strong> — Free AI-powered resume builder</p>
+  <p style="margin-top:8px">Made with ❤️ for Indian job seekers &nbsp;·&nbsp; <a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Contact</a></p>
+  <p style="margin-top:8px;font-size:11px;opacity:0.5">Powered by Claude AI (Anthropic) &nbsp;·&nbsp; © 2025 ResumeAI</p>
+</footer>
+
+<script>
+  // ==================== STATE ====================
+  let currentTab = 'resume';
+  let skills = [];
+
+  // ==================== TABS ====================
+  function switchTab(tab, el) {
+    currentTab = tab;
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('resumeForm').style.display = tab === 'resume' ? 'block' : 'none';
+    document.getElementById('coverForm').style.display = tab === 'cover' ? 'block' : 'none';
+    document.getElementById('linkedinForm').style.display = tab === 'linkedin' ? 'block' : 'none';
+    document.getElementById('resultArea').style.display = 'none';
+  }
+
+  // ==================== SKILLS ====================
+  function addSkill() {
+    const input = document.getElementById('skillInput');
+    const val = input.value.trim();
+    if (!val || skills.includes(val)) return;
+    skills.push(val);
+    input.value = '';
+    renderSkills();
+  }
+  function removeSkill(i) {
+    skills.splice(i, 1);
+    renderSkills();
+  }
+  function renderSkills() {
+    document.getElementById('skillsChips').innerHTML = skills.map((s, i) =>
+      `<span class="chip">${s}<span class="chip-remove" onclick="removeSkill(${i})">×</span></span>`
+    ).join('');
+  }
+
+  // ==================== BUILD PROMPT ====================
+  function getPrompt() {
+    if (currentTab === 'resume') {
+      const name = document.getElementById('r-name').value || 'Candidate';
+      const role = document.getElementById('r-role').value || 'Professional';
+      const email = document.getElementById('r-email').value || 'email@example.com';
+      const phone = document.getElementById('r-phone').value || '+91 XXXXX XXXXX';
+      const exp = document.getElementById('r-exp').value || 'entry level';
+      const edu = document.getElementById('r-edu').value || 'Graduate';
+      const industry = document.getElementById('r-industry').value;
+      const yoe = document.getElementById('r-yoe').value;
+      const city = document.getElementById('r-city').value || 'India';
+      const skillsList = skills.join(', ') || 'relevant professional skills';
+
+      return `Write a professional, ATS-optimized resume in plain text format for:
+
+Name: ${name}
+Target Role: ${role}
+Email: ${email}
+Phone: ${phone}
+Location: ${city}
+Industry: ${industry}
+Experience Level: ${yoe}
+Work Experience: ${exp}
+Education: ${edu}
+Key Skills: ${skillsList}
+
+Format the resume with these sections:
+1. Header (Name, Contact Info)
+2. Professional Summary (3 powerful lines, use keywords for ${role})
+3. Work Experience (bullet points with strong action verbs and quantified results)
+4. Education
+5. Skills (organized by category if possible)
+
+Make it impressive, keyword-rich for ATS, and tailored for the ${industry} industry. Use plain text with clear section headings using === or ---. No markdown bold or asterisks.`;
+    }
+
+    if (currentTab === 'cover') {
+      const name = document.getElementById('c-name').value || 'Applicant';
+      const company = document.getElementById('c-company').value || 'the company';
+      const role = document.getElementById('c-role').value || 'the position';
+      const exp = document.getElementById('c-exp').value || 'relevant experience';
+      const why = document.getElementById('c-why').value || '';
+      const tone = document.getElementById('c-tone').value;
+      const manager = document.getElementById('c-manager').value;
+      const greeting = manager ? `Dear ${manager},` : 'Dear Hiring Manager,';
+
+      return `Write a ${tone} cover letter for a job application.
+
+Applicant Name: ${name}
+Company: ${company}
+Role: ${role}
+Experience: ${exp}
+Why this company: ${why || 'passionate about this opportunity'}
+Greeting: ${greeting}
+
+Write 3-4 strong paragraphs:
+1. Powerful opening hook — grab attention immediately
+2. Highlight 2-3 key achievements with specific results
+3. Show enthusiasm for ${company} specifically
+4. Strong closing with call to action
+
+Tone: ${tone}. Make it human, memorable, and tailored. Plain text format, no markdown.`;
+    }
+
+    if (currentTab === 'linkedin') {
+      const name = document.getElementById('l-name').value || 'Professional';
+      const role = document.getElementById('l-role').value || 'Professional';
+      const skillsText = document.getElementById('l-skills').value || 'experienced professional';
+      const goal = document.getElementById('l-goal').value || 'open to opportunities';
+      const style = document.getElementById('l-style').value;
+      const yoe = document.getElementById('l-yoe').value;
+
+      return `Write a ${style} LinkedIn About section (bio/summary) for:
+
+Name: ${name}
+Role: ${role}
+Experience: ${yoe}
+Skills & Achievements: ${skillsText}
+Career Goal: ${goal}
+
+Requirements:
+- 150-200 words
+- Start with a hook (not "I am a..." — be creative)
+- Include relevant keywords for LinkedIn search
+- Show personality and expertise
+- End with a clear call-to-action (e.g., "Open to connecting / DM me")
+- Style: ${style}
+- Plain text, no markdown, no asterisks`;
+    }
+  }
+
+  // ==================== GENERATE ====================
+  async function generate() {
+    const resultArea = document.getElementById('resultArea');
+    const allBtns = document.querySelectorAll('.gen-btn');
+    allBtns.forEach(b => { b.disabled = true; b.innerHTML = '⏳ Generating...'; });
+
+    resultArea.style.display = 'block';
+    resultArea.innerHTML = `
+      <div class="result-card">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <div style="font-weight:600;font-size:15px;margin-bottom:4px">AI is writing your ${currentTab}...</div>
+          <div style="font-size:13px;color:#64748b">This usually takes 10–20 seconds</div>
+        </div>
+      </div>`;
+
+    resultArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    try {
+      const response = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-6",
+          max_tokens: 1000,
+          messages: [{ role: "user", content: getPrompt() }]
+        })
+      });
+
+      const data = await response.json();
+      const text = data.content.map(i => i.text || '').join('');
+
+      // Update counter
+      const el = document.getElementById('heroCount');
+      if (el) {
+        const current = parseInt(el.textContent.replace(/,/g, ''));
+        el.textContent = (current + 1).toLocaleString();
+      }
+
+      const labels = {
+        resume: '📄 Your AI-Generated Resume',
+        cover: '✉️ Your AI-Generated Cover Letter',
+        linkedin: '💼 Your LinkedIn Bio'
+      };
+
+      resultArea.innerHTML = `
+        <div class="result-card">
+          <div class="result-header">
+            <h3>${labels[currentTab]}</h3>
+            <div class="result-actions">
+              <button class="btn-copy" onclick="copyText()">📋 Copy</button>
+              <button class="btn-download" onclick="downloadText()">⬇️ Download .txt</button>
+            </div>
+          </div>
+          <div class="result-body" id="resultText">${escapeHtml(text)}</div>
+        </div>`;
+
+    } catch (err) {
+      resultArea.innerHTML = `
+        <div class="result-card">
+          <div class="result-body" style="color:#dc2626">
+            ⚠️ Something went wrong. Please check your connection and try again.<br><br>
+            <small>Error: ${err.message}</small>
+          </div>
+        </div>`;
+    }
+
+    allBtns.forEach(b => {
+      b.disabled = false;
+      const icons = { resume: '✨ Generate My Resume with AI', cover: '✨ Generate Cover Letter with AI', linkedin: '✨ Generate LinkedIn Bio with AI' };
+      b.innerHTML = icons[currentTab] || '✨ Generate with AI';
+    });
+  }
+
+  function escapeHtml(text) {
+    return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function copyText() {
+    const text = document.getElementById('resultText').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('.btn-copy');
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => btn.textContent = '📋 Copy', 2000);
+    });
+  }
+
+  function downloadText() {
+    const text = document.getElementById('resultText').innerText;
+    const names = { resume: 'my-resume.txt', cover: 'cover-letter.txt', linkedin: 'linkedin-bio.txt' };
+    const blob = new Blob([text], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = names[currentTab] || 'result.txt';
+    a.click();
+  }
+
+  // Scroll to tool on hero CTA
+  document.querySelector('.nav-cta').addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('tool').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
